@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal I$ be a quantum instrument on a complex Hilbert space $H$ with measurable outcome space $(\\Omega,\\mathcal F)$.",
+      "id": "domains",
+      "lean_fragment": "finiteCase ∨\n    ∃ (H Ω : Type) (norm : NormedAddCommGroup H),\n      letI := norm\n      ∃ (space : InnerProductSpace ℂ H) (measurable : MeasurableSpace Ω),\n        letI := space\n        letI := measurable\n        let Op := H →L[ℂ] H\n        let Event := {s : Set Ω // MeasurableSet s}\n        let whole : Event := ⟨Set.univ, MeasurableSet.univ⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $I_H$ for the identity and $\\mathcal E(H)=\\{a\\in\\mathcal L(H):0\\le a\\le I_H\\}$ for the effects, with operator order.",
+      "id": "effect-interval",
+      "lean_fragment": "let positive := fun (A : Op) =>\n          ∀ v : H, let q := inner ℂ v (A v); 0 ≤ q.re ∧ q.im = 0\n        let effect := fun (A : Op) => positive A ∧ positive (1 - A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sub-observable is an effect-valued measure on $(\\Omega,\\mathcal F)$ that is countably additive in the strong operator topology. An observable is a sub-observable with total value $I_H$.",
+      "id": "sub-observables",
+      "lean_fragment": "let eventUnion := fun (events : ℕ → Event) =>\n          (⟨⋃ i, (events i).1, MeasurableSet.iUnion (fun i => (events i).2)⟩ : Event)\n        let countablyAdditive := fun (A : Event → Op) =>\n          ∀ events : ℕ → Event,\n            Pairwise (fun i j => Disjoint (events i).1 (events j).1) →\n            ∀ v : H, HasSum (fun i => A (events i) v) (A (eventUnion events) v)\n        let isSubObservable := fun (A : Event → Op) =>\n          (∀ s, effect (A s)) ∧ countablyAdditive A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An instrument is a normalized, countably additive operation-valued measure on $(\\Omega,\\mathcal F)$. Each $\\mathcal I(\\Delta)$ is a completely positive linear operation for which the trace of the output is at most the trace of the input state. The total operation $\\mathcal I(\\Omega)$ preserves trace.",
+      "id": "instrument-operations",
+      "lean_fragment": "∃ J : Event → (Op →L[ℂ] Op),\n          (∀ s m (A : Fin m → Fin m → Op),\n            positiveBlock m A → positiveBlock m (fun i j => J s (A i j))) ∧\n          (∀ s, normal (J s)) ∧\n          (∀ A : Op, countablyAdditive (fun s => J s A)) ∧\n          J whole 1 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every state $\\rho$, effect $a$, and event $\\Delta\\in\\mathcal F$, its dual obeys\n$$\\operatorname{tr}\\bigl(\\rho\\,\\mathcal I^*(\\Delta)(a)\\bigr)=\\operatorname{tr}\\bigl(\\mathcal I(\\Delta)(\\rho)\\,a\\bigr).$$",
+      "id": "trace-dual",
+      "lean_fragment": "let normal := fun (F : Op →L[ℂ] Op) =>\n          ∀ S : Set Op, S.Nonempty → (∀ A ∈ S, positive A) →\n            (∀ A ∈ S, ∀ B ∈ S, ∃ C ∈ S, positive (C - A) ∧ positive (C - B)) →\n            ∀ A : Op, isPositiveSupremum S A → isPositiveSupremum (Set.image (fun A => F A) S) (F A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each effect $a\\in\\mathcal E(H)$ define the sub-observable $\\mathcal I_a^*$ by $\\mathcal I_a^*(\\Delta)=\\mathcal I^*(\\Delta)(a)$ for every $\\Delta\\in\\mathcal F$. Write\n$$U_{\\mathcal I}=\\{\\mathcal I_a^*:a\\in\\mathcal E(H)\\}.$$",
+      "id": "full-effect-image",
+      "lean_fragment": "let image : Set (Event → Op) := {A | ∃ a : Op, effect a ∧ A = fun s => J s a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family $U$ of sub-observables with a common outcome space is a sub-observable effect algebra if it contains an observable $Z$, contains $Z-A$ for every $A\\in U$ with this same $Z$, and contains $A+B$ whenever $A,B\\in U$ and $A+B$ is a sub-observable. Addition and subtraction are pointwise on $\\mathcal F$.",
+      "id": "sob-conditions",
+      "lean_fragment": "¬ ((∀ A ∈ image, isSubObservable A) ∧\n            ∃ Z ∈ image, (isSubObservable Z ∧ Z whole = 1) ∧\n              (∀ A ∈ image, Z - A ∈ image) ∧\n              ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An instrument is a normalized, countably additive operation-valued measure on $(\\Omega,\\mathcal F)$. Each $\\mathcal I(\\Delta)$ is a completely positive linear operation for which the trace of the output is at most the trace of the input state. The total operation $\\mathcal I(\\Omega)$ preserves trace.",
+      "id": "finite-kraus-representation",
+      "lean_fragment": "let finiteCase : Prop :=\n    ∃ (d n : ℕ) (rank : Fin n → ℕ)\n      (K : (x : Fin n) → Fin (rank x) → Matrix (Fin d) (Fin d) ℂ),\n      let M := Matrix (Fin d) (Fin d) ℂ\n      let isSubObservable := fun (A : Fin n → M) =>\n        (∀ x, (A x).PosSemidef) ∧ (1 - ∑ x, A x).PosSemidef\n      let image : Set (Fin n → M) :=\n        {A | ∃ a : M, (a.PosSemidef ∧ (1 - a).PosSemidef) ∧\n          A = fun x => ∑ j : Fin (rank x), (K x j).conjTranspose * a * K x j}\n      (∑ x : Fin n, ∑ j : Fin (rank x), (K x j).conjTranspose * K x j) = 1 ∧\n      ¬ ((∀ A ∈ image, isSubObservable A) ∧\n        ∃ Z ∈ image, (isSubObservable Z ∧ (∑ x, Z x) = 1) ∧\n          (∀ A ∈ image, Z - A ∈ image) ∧\n          ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Gudder’s conjecture that there exist a complex Hilbert space $H$, a measurable outcome space $(\\Omega,\\mathcal F)$, and a quantum instrument $\\mathcal I$ on $H$ with this outcome space for which $U_{\\mathcal I}$ fails to be a sub-observable effect algebra.",
+      "id": "existential-conjecture",
+      "lean_fragment": "  let finiteCase : Prop :=\n    ∃ (d n : ℕ) (rank : Fin n → ℕ)\n      (K : (x : Fin n) → Fin (rank x) → Matrix (Fin d) (Fin d) ℂ),\n      let M := Matrix (Fin d) (Fin d) ℂ\n      let isSubObservable := fun (A : Fin n → M) =>\n        (∀ x, (A x).PosSemidef) ∧ (1 - ∑ x, A x).PosSemidef\n      let image : Set (Fin n → M) :=\n        {A | ∃ a : M, (a.PosSemidef ∧ (1 - a).PosSemidef) ∧\n          A = fun x => ∑ j : Fin (rank x), (K x j).conjTranspose * a * K x j}\n      (∑ x : Fin n, ∑ j : Fin (rank x), (K x j).conjTranspose * K x j) = 1 ∧\n      ¬ ((∀ A ∈ image, isSubObservable A) ∧\n        ∃ Z ∈ image, (isSubObservable Z ∧ (∑ x, Z x) = 1) ∧\n          (∀ A ∈ image, Z - A ∈ image) ∧\n          ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)\n  finiteCase ∨\n    ∃ (H Ω : Type) (norm : NormedAddCommGroup H),\n      letI := norm\n      ∃ (space : InnerProductSpace ℂ H) (measurable : MeasurableSpace Ω),\n        letI := space\n        letI := measurable\n        let Op := H →L[ℂ] H\n        let Event := {s : Set Ω // MeasurableSet s}\n        let whole : Event := ⟨Set.univ, MeasurableSet.univ⟩\n        let positive := fun (A : Op) =>\n          ∀ v : H, let q := inner ℂ v (A v); 0 ≤ q.re ∧ q.im = 0\n        let effect := fun (A : Op) => positive A ∧ positive (1 - A)\n        let positiveBlock := fun (m : ℕ) (A : Fin m → Fin m → Op) =>\n          ∀ v : Fin m → H,\n            let q := ∑ i : Fin m, ∑ j : Fin m, inner ℂ (v i) (A i j (v j))\n            0 ≤ q.re ∧ q.im = 0\n        let isPositiveSupremum := fun (S : Set Op) (A : Op) =>\n          (∀ B ∈ S, positive (A - B)) ∧\n          ∀ C : Op, (∀ B ∈ S, positive (C - B)) → positive (C - A)\n        let normal := fun (F : Op →L[ℂ] Op) =>\n          ∀ S : Set Op, S.Nonempty → (∀ A ∈ S, positive A) →\n            (∀ A ∈ S, ∀ B ∈ S, ∃ C ∈ S, positive (C - A) ∧ positive (C - B)) →\n            ∀ A : Op, isPositiveSupremum S A → isPositiveSupremum (Set.image (fun A => F A) S) (F A)\n        let eventUnion := fun (events : ℕ → Event) =>\n          (⟨⋃ i, (events i).1, MeasurableSet.iUnion (fun i => (events i).2)⟩ : Event)\n        let countablyAdditive := fun (A : Event → Op) =>\n          ∀ events : ℕ → Event,\n            Pairwise (fun i j => Disjoint (events i).1 (events j).1) →\n            ∀ v : H, HasSum (fun i => A (events i) v) (A (eventUnion events) v)\n        let isSubObservable := fun (A : Event → Op) =>\n          (∀ s, effect (A s)) ∧ countablyAdditive A\n        CompleteSpace H ∧ (¬ FiniteDimensional ℂ H ∨ ¬ Finite Ω) ∧\n        ∃ J : Event → (Op →L[ℂ] Op),\n          (∀ s m (A : Fin m → Fin m → Op),\n            positiveBlock m A → positiveBlock m (fun i j => J s (A i j))) ∧\n          (∀ s, normal (J s)) ∧\n          (∀ A : Op, countablyAdditive (fun s => J s A)) ∧\n          J whole 1 = 1 ∧\n          let image : Set (Event → Op) := {A | ∃ a : Op, effect a ∧ A = fun s => J s a}\n          ¬ ((∀ A ∈ image, isSubObservable A) ∧\n            ∃ Z ∈ image, (isSubObservable Z ∧ Z whole = 1) ∧\n              (∀ A ∈ image, Z - A ∈ image) ∧\n              ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2958db3e9cb936dd29efec6725f4d699e4fd6fda",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the existence of a quantum instrument whose full family of induced sub-observables fails the paper’s sub-observable effect algebra conditions. A two-outcome qubit Lüders instrument supplies the witness.",
+      "credit": "Stan Gudder posed the general conjecture after Theorem Three dot One and raised the Lüders question separately in Example Three. The Trureturing team established the two-outcome qubit counterexample that resolves both.",
+      "motivation": "A quantum instrument supplies many sub-observables by acting on effects with its dual. Gudder asked whether an instrument can produce a family that fails closure under pointwise sums which are themselves sub-observables.",
+      "statement": "Let $\\mathcal I$ be a quantum instrument on a complex Hilbert space $H$ with measurable outcome space $(\\Omega,\\mathcal F)$. For each effect $a\\in\\mathcal E(H)$ define the sub-observable $\\mathcal I_a^*$ by $\\mathcal I_a^*(\\Delta)=\\mathcal I^*(\\Delta)(a)$ for every $\\Delta\\in\\mathcal F$. Write\n$$U_{\\mathcal I}=\\{\\mathcal I_a^*:a\\in\\mathcal E(H)\\}.$$\n\nProve Gudder’s conjecture that there exist a complex Hilbert space $H$, a measurable outcome space $(\\Omega,\\mathcal F)$, and a quantum instrument $\\mathcal I$ on $H$ with this outcome space for which $U_{\\mathcal I}$ fails to be a sub-observable effect algebra.\n\nA family $U$ of sub-observables with a common outcome space is a sub-observable effect algebra if it contains an observable $Z$, contains $Z-A$ for every $A\\in U$ with this same $Z$, and contains $A+B$ whenever $A,B\\in U$ and $A+B$ is a sub-observable. Addition and subtraction are pointwise on $\\mathcal F$.",
+      "title": "Gudder’s conjecture on sub-observable effect algebras of quantum instruments"
+    },
+    "zh": {
+      "contribution": "冻结命题断言存在一个量子仪器，其对偶作用于全部效应得到的像族未能满足论文定义的子可观测量效应代数条件。两结果量子比特 Lüders 仪器给出了见证。",
+      "credit": "Stan Gudder 在定理三点一之后提出一般猜想，并在例三单独提出 Lüders 仪器专问。Trureturing 团队建立的两结果量子比特反例解决了这两处提问。",
+      "motivation": "量子仪器的对偶作用于效应，由此给出一族子可观测量。Gudder 提出，若两个成员的逐事件和仍为子可观测量，这个和可能落在该族之外。",
+      "statement": "设 $\\mathcal I$ 是复希尔伯特空间 $H$ 上的量子仪器，其结果可测空间为 $(\\Omega,\\mathcal F)$。对每个效应 $a\\in\\mathcal E(H)$，定义子可观测量 $\\mathcal I_a^*$，使得对每个 $\\Delta\\in\\mathcal F$ 都有 $\\mathcal I_a^*(\\Delta)=\\mathcal I^*(\\Delta)(a)$。记\n$$U_{\\mathcal I}=\\{\\mathcal I_a^*:a\\in\\mathcal E(H)\\}.$$\n\n证明 Gudder 的猜想，即存在复希尔伯特空间 $H$、结果可测空间 $(\\Omega,\\mathcal F)$ 以及具有这一结果空间的量子仪器 $\\mathcal I$，使得 $U_{\\mathcal I}$ 不能构成子可观测量效应代数。\n\n具有同一结果空间的子可观测量族 $U$ 称为子可观测量效应代数，如果它含有一个可观测量 $Z$，对每个 $A\\in U$ 都含有相对于同一个 $Z$ 的差 $Z-A$，并且只要 $A,B\\in U$ 且 $A+B$ 仍是子可观测量，就含有 $A+B$。加法和减法均在 $\\mathcal F$ 上逐事件定义。",
+      "title": "Gudder 关于量子仪器的子可观测量效应代数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203153-0BD9-GudderQuantumInstrumentSubobservableEffectAlgebraConjecture",
+  "review_scope": {
+    "boundary_cases": "An instrument may have zero operations for some events. The identity effect gives a normalized member of its image, and subtracting another member from that observable uses the complementary effect. For empty outcomes the total operation condition forces a zero-dimensional space.",
+    "correspondence": {
+      "conclusion": "There exists an instrument for which the image of the entire effect interval fails the conjunction of the sub-observable effect algebra conditions.",
+      "correspondence": "The matrix model uses measurable atoms and totals. In the general model, trace duality carries state-side trace preservation to unitality at the whole event and retains one effect as the common preimage of the whole sub-observable.",
+      "definitions": "Section Two defines the effect interval, strong countable additivity, observables, instruments and trace duality. Section Three defines the common outcome space, normalized member, common complement and ambient sum closure.",
+      "hypotheses": "The source ranges over complex Hilbert spaces and normalized instruments on measurable outcome spaces. The Lean branches use finite Kraus matrices or normal completely positive event maps in the trace-dual representation.",
+      "reviewer": "site-review-xHByyolWNL9JZgUlXhWw3HM32Pf2n3etvzv93vvqU2M",
+      "scope": "This is Gudder’s general conjecture on page eleven. Example Three on page fourteen asks a separate question about arbitrary Lüders instruments in the finite-outcome setup. The same finite witness settles both.",
+      "source_statement": "The first paragraph after Theorem Three dot One on page eleven of Gudder’s first arXiv version conjectures that the image of all effects under a quantum instrument need not be a sub-observable effect algebra."
+    },
+    "dependencies": "Gudder’s definitions and trace pairing support the statement. The finite model uses the finite matrix Kraus representation, and the general model uses the trace-class predual of bounded operators. The pinned Lean result is prior-solution evidence for the finite witness.",
+    "domains": "The finite branch uses measurable atoms of the finite outcome space and an orthonormal basis for the finite-dimensional Hilbert space. The other branch quantifies complete complex inner-product spaces and measurable outcome spaces when one of the two finiteness conditions fails.",
+    "nonvacuity": "The pinned Trureturing result provides an unsharp instrument on a two-dimensional Hilbert space with two outcomes. One image sub-observable has a double which remains a sub-observable but lies outside the image.",
+    "preparer": "site-publication-2958db3e9cb936dd29efec6725f4d699e4fd6fda",
+    "reviewer": "site-review-xHByyolWNL9JZgUlXhWw3HM32Pf2n3etvzv93vvqU2M",
+    "source_sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a",
+    "target_digest": "634f0242d82347f09ecd63f0bb21184b52c98f66b15e1b4d95a4b351923fa62e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stan Gudder"
+    ],
+    "locator": "Section Three, page eleven, first paragraph after Theorem Three dot One.",
+    "path": "README.md",
+    "prior_credit": "Stan Gudder proposed the conjecture. The Trureturing team established a two-outcome qubit counterexample that resolves it.",
+    "revision": "2958db3e9cb936dd29efec6725f4d699e4fd6fda",
+    "sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a"
+  },
+  "source_digest": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a",
+  "sources": {
+    "README.md": {
+      "sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let finiteCase : Prop :=\n    ∃ (d n : ℕ) (rank : Fin n → ℕ)\n      (K : (x : Fin n) → Fin (rank x) → Matrix (Fin d) (Fin d) ℂ),\n      let M := Matrix (Fin d) (Fin d) ℂ\n      let isSubObservable := fun (A : Fin n → M) =>\n        (∀ x, (A x).PosSemidef) ∧ (1 - ∑ x, A x).PosSemidef\n      let image : Set (Fin n → M) :=\n        {A | ∃ a : M, (a.PosSemidef ∧ (1 - a).PosSemidef) ∧\n          A = fun x => ∑ j : Fin (rank x), (K x j).conjTranspose * a * K x j}\n      (∑ x : Fin n, ∑ j : Fin (rank x), (K x j).conjTranspose * K x j) = 1 ∧\n      ¬ ((∀ A ∈ image, isSubObservable A) ∧\n        ∃ Z ∈ image, (isSubObservable Z ∧ (∑ x, Z x) = 1) ∧\n          (∀ A ∈ image, Z - A ∈ image) ∧\n          ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)\n  finiteCase ∨\n    ∃ (H Ω : Type) (norm : NormedAddCommGroup H),\n      letI := norm\n      ∃ (space : InnerProductSpace ℂ H) (measurable : MeasurableSpace Ω),\n        letI := space\n        letI := measurable\n        let Op := H →L[ℂ] H\n        let Event := {s : Set Ω // MeasurableSet s}\n        let whole : Event := ⟨Set.univ, MeasurableSet.univ⟩\n        let positive := fun (A : Op) =>\n          ∀ v : H, let q := inner ℂ v (A v); 0 ≤ q.re ∧ q.im = 0\n        let effect := fun (A : Op) => positive A ∧ positive (1 - A)\n        let positiveBlock := fun (m : ℕ) (A : Fin m → Fin m → Op) =>\n          ∀ v : Fin m → H,\n            let q := ∑ i : Fin m, ∑ j : Fin m, inner ℂ (v i) (A i j (v j))\n            0 ≤ q.re ∧ q.im = 0\n        let isPositiveSupremum := fun (S : Set Op) (A : Op) =>\n          (∀ B ∈ S, positive (A - B)) ∧\n          ∀ C : Op, (∀ B ∈ S, positive (C - B)) → positive (C - A)\n        let normal := fun (F : Op →L[ℂ] Op) =>\n          ∀ S : Set Op, S.Nonempty → (∀ A ∈ S, positive A) →\n            (∀ A ∈ S, ∀ B ∈ S, ∃ C ∈ S, positive (C - A) ∧ positive (C - B)) →\n            ∀ A : Op, isPositiveSupremum S A → isPositiveSupremum (Set.image (fun A => F A) S) (F A)\n        let eventUnion := fun (events : ℕ → Event) =>\n          (⟨⋃ i, (events i).1, MeasurableSet.iUnion (fun i => (events i).2)⟩ : Event)\n        let countablyAdditive := fun (A : Event → Op) =>\n          ∀ events : ℕ → Event,\n            Pairwise (fun i j => Disjoint (events i).1 (events j).1) →\n            ∀ v : H, HasSum (fun i => A (events i) v) (A (eventUnion events) v)\n        let isSubObservable := fun (A : Event → Op) =>\n          (∀ s, effect (A s)) ∧ countablyAdditive A\n        CompleteSpace H ∧ (¬ FiniteDimensional ℂ H ∨ ¬ Finite Ω) ∧\n        ∃ J : Event → (Op →L[ℂ] Op),\n          (∀ s m (A : Fin m → Fin m → Op),\n            positiveBlock m A → positiveBlock m (fun i j => J s (A i j))) ∧\n          (∀ s, normal (J s)) ∧\n          (∀ A : Op, countablyAdditive (fun s => J s A)) ∧\n          J whole 1 = 1 ∧\n          let image : Set (Event → Op) := {A | ∃ a : Op, effect a ∧ A = fun s => J s a}\n          ¬ ((∀ A ∈ image, isSubObservable A) ∧\n            ∃ Z ∈ image, (isSubObservable Z ∧ Z whole = 1) ∧\n              (∀ A ∈ image, Z - A ∈ image) ∧\n              ∀ A ∈ image, ∀ B ∈ image, isSubObservable (A + B) → A + B ∈ image)\n",
+    "state": "preparing",
+    "target_digest": "634f0242d82347f09ecd63f0bb21184b52c98f66b15e1b4d95a4b351923fa62e"
+  },
+  "target_id": "proposition"
+}

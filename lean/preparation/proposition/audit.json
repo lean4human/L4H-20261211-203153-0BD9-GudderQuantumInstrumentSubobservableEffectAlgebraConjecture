@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A finite outcome space may have a smaller sigma algebra than its power set. Its measurable atoms determine every measurable event.",
+      "clause": "domains",
+      "conclusion": "Each branch supplies one common outcome space on which every image member is evaluated.",
+      "definitions": "Measurable events are members of the sigma algebra on the outcome set. The full outcome set is measurable.",
+      "dependencies": "Page two specifies the complex Hilbert domain, page three defines the instrument outcome space, and page eleven requires a common outcome space.",
+      "hypotheses": "The general branch requires a complete complex inner-product space and a measurable space of outcomes.",
+      "nonvacuity": "A two-dimensional Hilbert space and a discrete two-point outcome space realize the domain of the documented witness.",
+      "quantifiers": "The existence claim ranges over the instrument, its complex Hilbert space and its outcome space.",
+      "scope_and_credit": "The source places no dimension bound on the general conjecture. The finite branch is part of the unrestricted existential statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and identity belong to the interval. Subtracting an effect from the identity produces another effect.",
+      "clause": "effect-interval",
+      "conclusion": "Both positivity tests together specify exactly the effects available as inputs to the dual instrument.",
+      "definitions": "The two positivity tests define the closed interval from zero to the identity, as in the finite matrix branch.",
+      "dependencies": "Page two defines the effect interval. Lean uses operator quadratic forms and the finite matrix positivity predicate.",
+      "hypotheses": "For complex bounded operators, reality and nonnegativity of all quadratic forms give positivity in operator order.",
+      "nonvacuity": "The effect interval is populated already in the two-dimensional setting of the pinned counterexample.",
+      "quantifiers": "The quadratic-form conditions apply to every vector of the underlying Hilbert space for each tested operator.",
+      "scope_and_credit": "This is Gudder’s effect domain, applied to one and the same input throughout every outcome of an instrument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map has zero total and is a sub-observable. An observable must have the specified normalized total.",
+      "clause": "sub-observables",
+      "conclusion": "The series after evaluation on every vector gives strong operator additivity. The finite model uses sums over measurable atoms.",
+      "definitions": "The maps must be effect-valued and strongly countably additive. An observable also has identity total.",
+      "dependencies": "Pages two and three define observables and sub-observables. Lean takes sums in the Hilbert space after evaluation.",
+      "hypotheses": "All event unions occur in the same sigma algebra. The additivity hypothesis requires pairwise disjointness.",
+      "nonvacuity": "The identity input to a normalized instrument produces its measured observable, as on page four.",
+      "quantifiers": "The definition tests every event, every pairwise disjoint sequence of events and every vector in the general branch.",
+      "scope_and_credit": "The ambient collection receives both the individual image members and the sums tested for closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Additivity forces the empty event to have zero operation. Total normalization is imposed at the whole event.",
+      "clause": "instrument-operations",
+      "conclusion": "Unitality of the total dual operation is equivalent to trace preservation of the total state operation.",
+      "definitions": "The event maps are in the Heisenberg representation. Normality gives adjoints of the trace-class state operations used in the pairing.",
+      "dependencies": "Page three specifies strong operation additivity. For positive state inputs, traces of the positive event remainders tend to zero, giving trace-norm additivity on the predual side.",
+      "hypotheses": "Complete positivity, complement additivity and unitality at the whole space imply trace nonincrease for each predual operation.",
+      "nonvacuity": "Finite Kraus instruments meet these conditions, including the documented two-outcome qubit witness.",
+      "quantifiers": "Complete positivity holds at every event and finite matrix amplification. Additivity is tested at each bounded operator.",
+      "scope_and_credit": "The trace-dual representation models the operations through their action on states. Gudder computes that action for Holevo instruments on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pairing includes the identity effect, whose test recovers the trace of the associated event operation.",
+      "clause": "trace-dual",
+      "conclusion": "The effect version displayed in the manuscript determines the same trace dual as the full bounded-operator identity in Section Two.",
+      "definitions": "The star refers to the adjoint under trace-class and bounded-operator duality. A normal positive dual map has a trace-class predual.",
+      "dependencies": "Page two displays the effect form as Equation One dot One. Page three gives the full operator form as Equation Two dot One.",
+      "hypotheses": "Both paired operations are linear. Effects linearly span the bounded operators over the complex numbers.",
+      "nonvacuity": "For matrices, cyclicity of trace gives the dual Kraus action from the state-side Kraus operations.",
+      "quantifiers": "The trace pairing holds for every state and measurable event. The displayed test argument is an arbitrary effect.",
+      "scope_and_credit": "The target uses the dual directly and reads the state operations on trace-class inputs, as illustrated by Gudder’s page-five Holevo formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct effects can have the same image. The definition permits this and uses a shared preimage across events.",
+      "clause": "full-effect-image",
+      "conclusion": "The family comprises precisely all induced sub-observables in Gudder’s general conjecture.",
+      "definitions": "The image is a set of sub-observables determined by the dual instrument acting on effects.",
+      "dependencies": "The effect image is defined on page four and named in the conjecture paragraph on page eleven.",
+      "hypotheses": "The preimage is an effect whose image coincides with the given function on all measurable events.",
+      "nonvacuity": "The zero effect supplies the zero member. The identity effect supplies the measured observable.",
+      "quantifiers": "Membership of an entire event function is witnessed by one input effect, held fixed as the event varies.",
+      "scope_and_credit": "This is the full effect image of any quantum instrument, including the image of the particular Lüders witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same observable occurs in both the normalization and complement tests. Equal summands are allowed.",
+      "clause": "sob-conditions",
+      "conclusion": "The inner conjunction expresses all of Gudder’s conditions. The leading negation expresses failure of that conjunction.",
+      "definitions": "The normalized member has identity total. Subtraction and addition are pointwise on the common outcome space.",
+      "dependencies": "Conditions S one through S three appear before Theorem Three dot One on page eleven.",
+      "hypotheses": "For the sum implication, the two summands are in the image and their sum is a valid ambient sub-observable.",
+      "nonvacuity": "The identity input meets the observable requirement. Complementary inputs supply the differences. The documented doubled member violates the sum requirement.",
+      "quantifiers": "All image members are sub-observables. One observable serves the entire complement condition. The sum condition ranges over each pair of members.",
+      "scope_and_credit": "The sum is the ambient sub-observable sum of the page-eleven definition. Theorem Three dot Two uses orthogonality of input effects for its partial sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ranks may vanish at zero operations. Empty outcomes and dimension zero are governed by total normalization and positivity.",
+      "clause": "finite-kraus-representation",
+      "conclusion": "The branch asserts existence of a finite instrument whose full effect image fails the sub-observable effect algebra condition.",
+      "definitions": "Finite completely positive maps admit Kraus representations. The effect and measure conditions become matrix positivity and identity normalization.",
+      "dependencies": "Pages four and five give the finite observable and Lüders definitions. The finite Kraus representation covers general matrix instruments.",
+      "hypotheses": "The measurable atoms determine every measurable event in a finite outcome space. Atom values give the event measure through finite sums.",
+      "nonvacuity": "A positive Lüders square root gives one Kraus matrix per atom. The fixed counterexample uses two atoms in dimension two.",
+      "quantifiers": "The finite branch quantifies dimension, number of atoms, Kraus rank for each atom and every Kraus matrix.",
+      "scope_and_credit": "The branch covers all finite matrix instruments on finite measurable atoms. The fixed witness uses one Lüders Kraus matrix per outcome.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper proves closure for sharp Lüders instruments in Example Three. The documented failure uses an unsharp instrument.",
+      "clause": "existential-conjecture",
+      "conclusion": "A witness for either branch proves the frozen proposition. Failure of ambient sum closure gives a proof of the positive existential.",
+      "definitions": "The family is the full effect image under the instrument’s dual. Failure is negation of the entire Sob conjunction.",
+      "dependencies": "Page eleven contains the original conjecture after Theorem Three dot One. The fixed Blueprint identifies both source locations and the counterexample.",
+      "hypotheses": "The finite branch and the general branch account for the case with finite dimension and finitely many outcomes and its complement.",
+      "nonvacuity": "The pinned result refutes universal finite Lüders closure and provides a complete finite witness for the broader existential proposition.",
+      "quantifiers": "There exists one complex Hilbert space, one measurable outcome space and one normalized quantum instrument witnessing failure.",
+      "scope_and_credit": "Stan Gudder posed the conjecture and the separate question in Example Three. The Trureturing team proved the counterexample cited for both.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05452a762533830a353c6bb89fcf52d4f473394c2f8d0c2e08235cb5939797c9",
+  "repository": "lean4human/L4H-20261211-203153-0BD9-GudderQuantumInstrumentSubobservableEffectAlgebraConjecture",
+  "reviewer_operation": "site-review-xHByyolWNL9JZgUlXhWw3HM32Pf2n3etvzv93vvqU2M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchors account for the complex Hilbert domain and outcome space, effect interval, strong additivity, normalization, instrument positivity and trace duality, the image of all effects, the complete sub-observable effect algebra condition, the finite Kraus representation and the existential conjecture. For infinite-dimensional spaces the operations are read through their action on states and the trace-class predual, as in Gudder’s trace pairing and Holevo example. The Lüders question has its own source location and supplies the previously established witness.",
+  "source_digest": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a",
+  "target_id": "proposition"
+}
