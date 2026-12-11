@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203153-0BD9-GudderQuantumInstrumentSubobservableEffectAlgebraConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal I$ be a quantum instrument on a complex Hilbert space $H$ with measurable outcome space $(\\Omega,\\mathcal F)$. For each effect $a\\in\\mathcal E(H)$ define the sub-observable $\\mathcal I_a^*$ by $\\mathcal I_a^*(\\Delta)=\\mathcal I^*(\\Delta)(a)$ for every $\\Delta\\in\\mathcal F$. Write\n$$U_{\\mathcal I}=\\{\\mathcal I_a^*:a\\in\\mathcal E(H)\\}.$$\n\nProve Gudder’s conjecture that there exist a complex Hilbert space $H$, a measurable outcome space $(\\Omega,\\mathcal F)$, and a quantum instrument $\\mathcal I$ on $H$ with this outcome space for which $U_{\\mathcal I}$ fails to be a sub-observable effect algebra.\n\nA family $U$ of sub-observables with a common outcome space is a sub-observable effect algebra if it contains an observable $Z$, contains $Z-A$ for every $A\\in U$ with this same $Z$, and contains $A+B$ whenever $A,B\\in U$ and $A+B$ is a sub-observable. Addition and subtraction are pointwise on $\\mathcal F$.",
+          "title": "Gudder’s conjecture on sub-observable effect algebras of quantum instruments",
+          "value": "This determines whether the effect images of dual quantum instruments are always closed under sums that are sub-observables."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal I$ 是复希尔伯特空间 $H$ 上的量子仪器，其结果可测空间为 $(\\Omega,\\mathcal F)$。对每个效应 $a\\in\\mathcal E(H)$，定义子可观测量 $\\mathcal I_a^*$，使得对每个 $\\Delta\\in\\mathcal F$ 都有 $\\mathcal I_a^*(\\Delta)=\\mathcal I^*(\\Delta)(a)$。记\n$$U_{\\mathcal I}=\\{\\mathcal I_a^*:a\\in\\mathcal E(H)\\}.$$\n\n证明 Gudder 的猜想，即存在复希尔伯特空间 $H$、结果可测空间 $(\\Omega,\\mathcal F)$ 以及具有这一结果空间的量子仪器 $\\mathcal I$，使得 $U_{\\mathcal I}$ 不能构成子可观测量效应代数。\n\n具有同一结果空间的子可观测量族 $U$ 称为子可观测量效应代数，如果它含有一个可观测量 $Z$，对每个 $A\\in U$ 都含有相对于同一个 $Z$ 的差 $Z-A$，并且只要 $A,B\\in U$ 且 $A+B$ 仍是子可观测量，就含有 $A+B$。加法和减法均在 $\\mathcal F$ 上逐事件定义。",
+          "title": "Gudder 关于量子仪器的子可观测量效应代数猜想",
+          "value": "此猜想判定对偶量子仪器的效应像是否总对仍为子可观测量的逐事件和封闭。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stan Gudder"
+        ],
+        "locator": "Section Three, page eleven, first paragraph after Theorem Three dot One.",
+        "path": "README.md",
+        "prior_credit": "Stan Gudder proposed the conjecture. The Trureturing team established a two-outcome qubit counterexample that resolves it.",
+        "revision": "2958db3e9cb936dd29efec6725f4d699e4fd6fda",
+        "sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a"
+      },
+      "state": "preparing",
+      "target_digest": "634f0242d82347f09ecd63f0bb21184b52c98f66b15e1b4d95a4b351923fa62e"
+    }
+  }
 }
