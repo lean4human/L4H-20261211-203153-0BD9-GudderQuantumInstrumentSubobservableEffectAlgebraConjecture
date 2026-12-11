@@ -24,6 +24,30 @@
           "value": "此猜想判定对偶量子仪器的效应像是否总对仍为子可观测量的逐事件和封闭。"
         }
       },
+      "review": {
+        "boundary_cases": "An instrument may have zero operations for some events. The identity effect gives a normalized member of its image, and subtracting another member from that observable uses the complementary effect. For empty outcomes the total operation condition forces a zero-dimensional space.",
+        "correspondence": {
+          "conclusion": "There exists an instrument for which the image of the entire effect interval fails the conjunction of the sub-observable effect algebra conditions.",
+          "correspondence": "The matrix model uses measurable atoms and totals. In the general model, trace duality carries state-side trace preservation to unitality at the whole event and retains one effect as the common preimage of the whole sub-observable.",
+          "definitions": "Section Two defines the effect interval, strong countable additivity, observables, instruments and trace duality. Section Three defines the common outcome space, normalized member, common complement and ambient sum closure.",
+          "hypotheses": "The source ranges over complex Hilbert spaces and normalized instruments on measurable outcome spaces. The Lean branches use finite Kraus matrices or normal completely positive event maps in the trace-dual representation.",
+          "reviewer": "site-review-xHByyolWNL9JZgUlXhWw3HM32Pf2n3etvzv93vvqU2M",
+          "scope": "This is Gudder’s general conjecture on page eleven. Example Three on page fourteen asks a separate question about arbitrary Lüders instruments in the finite-outcome setup. The same finite witness settles both.",
+          "source_statement": "The first paragraph after Theorem Three dot One on page eleven of Gudder’s first arXiv version conjectures that the image of all effects under a quantum instrument need not be a sub-observable effect algebra."
+        },
+        "dependencies": "Gudder’s definitions and trace pairing support the statement. The finite model uses the finite matrix Kraus representation, and the general model uses the trace-class predual of bounded operators. The pinned Lean result is prior-solution evidence for the finite witness.",
+        "domains": "The finite branch uses measurable atoms of the finite outcome space and an orthonormal basis for the finite-dimensional Hilbert space. The other branch quantifies complete complex inner-product spaces and measurable outcome spaces when one of the two finiteness conditions fails.",
+        "evidence": {
+          "audit_sha256": "bb2d410ed7450da3f806fc17ed62c04a31a1c9d649db30aa9819773f1d64074e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05452a762533830a353c6bb89fcf52d4f473394c2f8d0c2e08235cb5939797c9"
+        },
+        "nonvacuity": "The pinned Trureturing result provides an unsharp instrument on a two-dimensional Hilbert space with two outcomes. One image sub-observable has a double which remains a sub-observable but lies outside the image.",
+        "preparer": "site-publication-2958db3e9cb936dd29efec6725f4d699e4fd6fda",
+        "reviewer": "site-review-xHByyolWNL9JZgUlXhWw3HM32Pf2n3etvzv93vvqU2M",
+        "source_sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a",
+        "target_digest": "634f0242d82347f09ecd63f0bb21184b52c98f66b15e1b4d95a4b351923fa62e"
+      },
       "source": {
         "authors": [
           "Stan Gudder"
@@ -34,7 +58,7 @@
         "revision": "2958db3e9cb936dd29efec6725f4d699e4fd6fda",
         "sha256": "6068765ca3cf6f09d3a8479e5274512662302fcb1d56eec7b73215f861e1ae6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "634f0242d82347f09ecd63f0bb21184b52c98f66b15e1b4d95a4b351923fa62e"
     }
   }
